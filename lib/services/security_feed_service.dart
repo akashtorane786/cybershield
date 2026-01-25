@@ -1,11 +1,11 @@
 class SecurityFeedService {
-  List<String> getSecurityTips() {
+  Future<List<String>> fetchSecurityAlerts() async {
+    await Future.delayed(const Duration(seconds: 1));
+
     return [
-      "Enable 2-Factor Authentication on all accounts.",
-      "Avoid clicking suspicious email links.",
-      "Keep your apps and OS up to date.",
-      "Use a password manager for strong passwords.",
-      "Never connect to unsecured public Wi-Fi."
+      '🔐 New Android malware detected in the wild',
+      '⚠️ Phishing attacks increased by 30% this week',
+      '🛡️ Security patch available for major devices',
     ];
   }
 }

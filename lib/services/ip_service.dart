@@ -1,17 +1,11 @@
-import 'dart:convert';
-import 'package:http/http.dart' as http;
-
 class IpService {
-  Future<String> getPublicIp() async {
-    final response = await http.get(
-      Uri.parse('https://api.ipify.org?format=json'),
-    );
+  Future<Map<String, String>> fetchIpInfo() async {
+    await Future.delayed(const Duration(seconds: 1));
 
-    if (response.statusCode == 200) {
-      final data = json.decode(response.body);
-      return data['ip'];
-    } else {
-      return "Unable to fetch IP";
-    }
+    return {
+      'IP Address': '192.168.1.1',
+      'Network': 'WiFi',
+      'Location': 'India',
+    };
   }
 }
