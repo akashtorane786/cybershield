@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/security_feed_service.dart';
+import 'security_news_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -19,6 +20,29 @@ class DashboardScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // 🔹 Security News Feed Button
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.greenAccent,
+                foregroundColor: Colors.black,
+                minimumSize: const Size(double.infinity, 48),
+              ),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const SecurityNewsScreen(),
+                  ),
+                );
+              },
+              child: const Text(
+                'Security News Feed',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
             const Text(
               'Security Alerts',
               style: TextStyle(
@@ -28,6 +52,7 @@ class DashboardScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
+
             Expanded(
               child: FutureBuilder<List<String>>(
                 future: feedService.fetchSecurityAlerts(),
